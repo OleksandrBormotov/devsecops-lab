@@ -1,0 +1,14 @@
+node_modules/
+.env*
+*.db
+*.log
+*.tfstate*
+*.tfvars
+.terraform/
+*.pem
+*.key
+*.pdf
+*.zip
+*.local.*
+coverage/
+

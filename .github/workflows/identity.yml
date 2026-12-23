@@ -1,0 +1,20 @@
+name: AWS identity exercise
+on: workflow_dispatch
+permissions: {}
+jobs:
+  identity:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.LAB_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-session-name: lab-${{ github.run_id }}
+          role-duration-seconds: 900
+          allowed-account-ids: ${{ vars.LAB_ACCOUNT_ID }}
+      - name: Confirm temporary identity
+        run: aws sts get-caller-identity --query Arn --output text
